@@ -2,11 +2,11 @@
   "schema_version": 1,
   "boards": {
     "reterminal_sticky": {
-      "latest": "0.3.0",
+      "latest": "0.3.1",
       "host_api": 2,
-      "url": "https://vfongmala.github.io/pocket-buddy-hub/releases/firmware/reterminal_sticky-0.3.0.bin",
-      "sha256": "b4f8b509df59b6a3970fece5a4b91ef9672246cd9e49cb298b65c3669c11a5ec",
-      "size_bytes": 1354256
+      "url": "https://vfongmala.github.io/pocket-buddy-hub/releases/firmware/reterminal_sticky-0.3.1.bin",
+      "sha256": "b32730b30c3289ada13753d9ad197b7c1a1b8f2916a5f3bd9440968290893c52",
+      "size_bytes": 1377216
     }
   }
 }
