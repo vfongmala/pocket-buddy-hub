@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "apps": [
+    {
+      "id": "com.pocketbuddy.hello",
+      "name": "Hello World",
+      "version": "0.1.0",
+      "author": "Pocket Buddy",
+      "min_host_api": 1,
+      "requires": [],
+      "url": "https://vfongmala.github.io/pocket-buddy-hub/releases/apps/com.pocketbuddy.hello.pba",
+      "sha256": "03fafc6b6b1ca0777cbce67227f77a7c1a354f6145d8e4fc4a8edb1a8a7b06b3",
+      "size_bytes": 1620
+    },
+    {
+      "id": "com.pocketbuddy.reader",
+      "name": "E-Reader",
+      "version": "0.1.0",
+      "author": "Pocket Buddy",
+      "min_host_api": 2,
+      "requires": [
+        "sd"
+      ],
+      "url": "https://vfongmala.github.io/pocket-buddy-hub/releases/apps/com.pocketbuddy.reader.pba",
+      "sha256": "e157d5a44d41fd14d39f598dc3f5d4d3afe57859f8a56e42f62f6dff02e30cbb",
+      "size_bytes": 13654
+    },
+    {
+      "id": "com.pocketbuddy.room",
+      "name": "Room Monitor",
+      "version": "0.1.0",
+      "author": "Pocket Buddy",
+      "min_host_api": 1,
+      "requires": [
+        "temp_humidity"
+      ],
+      "url": "https://vfongmala.github.io/pocket-buddy-hub/releases/apps/com.pocketbuddy.room.pba",
+      "sha256": "30c8f1c8b9a9a693648bb5e0a59ddd562d9490e8da89ca48e51f8c9b1c572e7f",
+      "size_bytes": 1953
+    }
+  ]
+}

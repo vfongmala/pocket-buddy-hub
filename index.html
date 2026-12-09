@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pocket Buddy Hub</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { --bg: #f7f7f4; --card: #ffffff; --ink: #141413; --muted: #575754; --line: #e2e2dc; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+           background: var(--bg); color: var(--ink); max-width: 780px; margin: 32px auto; padding: 0 18px; line-height: 1.5; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .sub { margin: 0; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+           padding: 12px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .row:last-child { border-bottom: 0; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); word-break: break-all; }
+    a.btn { display: inline-block; background: var(--ink); color: #fff; text-decoration: none;
+            padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .pill { display: inline-block; font-size: 11px; background: #eeeeea; border-radius: 999px;
+            padding: 2px 8px; margin-right: 4px; color: var(--ink); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pocket Buddy Hub</h1>
+    <p class="sub">Base OS firmware, installable <code>.pba</code> apps, and one-click USB flashing for ESP32 e-ink devices.</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Initial USB Flasher (Web Serial)</h2>
+    <p class="meta">Plug your <strong>reTerminal Sticky</strong> into USB-C and click Install using Chrome or Edge. Future updates can be installed wirelessly via Connect Mode OTA.</p>
+    <p style="margin-top: 14px;">
+      <esp-web-install-button manifest="./flash-manifest.json"></esp-web-install-button>
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>2. Latest Firmware Releases</h2>
+    <div id="firmware">Loading <code>firmware.json</code>...</div>
+  </section>
+
+  <section class="card">
+    <h2>3. Installable Apps (.pba)</h2>
+    <p class="meta">Download a <code>.pba</code> bundle and upload it on your device via <strong>Connect (Wi-Fi) -&gt; Install App</strong>.</p>
+    <div id="apps">Loading <code>apps.json</code>...</div>
+  </section>
+
+  <footer>
+    JSON feeds: <a href="./firmware.json">firmware.json</a> &middot; <a href="./apps.json">apps.json</a> &middot; <a href="./flash-manifest.json">flash-manifest.json</a>
+  </footer>
+
+  <script>
+    async function loadHub() {
+      try {
+        const fw = await (await fetch('./firmware.json')).json();
+        const fwEl = document.getElementById('firmware');
+        const boards = Object.entries(fw.boards || {});
+        if (!boards.length) {
+          fwEl.textContent = 'No firmware releases published yet.';
+        } else {
+          fwEl.innerHTML = boards.map(([board, info]) => `
+            <div class="row">
+              <div>
+                <strong>${board}</strong> <span class="pill">v${info.latest}</span> <span class="pill">HostApi v${info.host_api}</span>
+                <div class="hash">SHA-256: ${info.sha256}</div>
+              </div>
+              <a class="btn" href="${info.url}">Download .bin</a>
+            </div>
+          `).join('');
+        }
+      } catch (e) {
+        document.getElementById('firmware').textContent = 'Failed to load firmware.json: ' + e.message;
+      }
+
+      try {
+        const apps = await (await fetch('./apps.json')).json();
+        const appEl = document.getElementById('apps');
+        const list = apps.apps || [];
+        if (!list.length) {
+          appEl.textContent = 'No apps published yet.';
+        } else {
+          appEl.innerHTML = list.map(a => `
+            <div class="row">
+              <div>
+                <strong>${a.name}</strong> <span class="pill">v${a.version}</span> <span class="pill">HostApi v${a.min_host_api}+</span>
+                <div class="meta">${a.id}${(a.requires && a.requires.length) ? ' · requires: ' + a.requires.join(', ') : ''}</div>
+                <div class="hash">SHA-256: ${a.sha256}</div>
+              </div>
+              <a class="btn" href="${a.url}">Download .pba</a>
+            </div>
+          `).join('');
+        }
+      } catch (e) {
+        document.getElementById('apps').textContent = 'Failed to load apps.json: ' + e.message;
+      }
+    }
+    loadHub();
+  </script>
+</body>
+</html>
