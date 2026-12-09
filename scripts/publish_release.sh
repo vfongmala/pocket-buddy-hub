@@ -44,7 +44,7 @@ fw_json = {
     "boards": {
         "reterminal_sticky": {
             "latest": version,
-            "host_api": 2,
+            "host_api": 3,
             "url": f"{base_url}/releases/firmware/reterminal_sticky-{version}.bin",
             "sha256": sha256_file(fw_file),
             "size_bytes": os.path.getsize(fw_file),
